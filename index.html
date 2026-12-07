@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>龙悦居三期 · 一房一厅全屋定制实景展厅</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23DAAE7A'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='28' font-weight='800' font-family='sans-serif' fill='%2314171F'%3E%E5%B1%85%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Glass Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">悦居</div>
+      <div class="brand-text">
+        <div class="brand-title">龙悦居三期 · 一房一厅实景展厅</div>
+        <div class="brand-sub">套内约 31㎡ · 全屋空间定制方案 · 360° 实景环绕 · 多视角漫游 · 立体沙盘</div>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" role="tablist">
+      <button class="mode-tab active" data-mode="pano">🌐 360° 实景环绕</button>
+      <button class="mode-tab" data-mode="walkthrough">📸 27 视角漫游</button>
+      <button class="mode-tab" data-mode="3d">🏠 立体户型沙盘</button>
+      <button class="mode-tab" data-mode="gallery">🖼️ 空间实景画廊</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="btn-pill btn-checklist" id="btnSpecs">
+        <span>✅ 准备清单</span>
+        <span class="checklist-pill-count" id="topChecklistCount">0/26</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MODE 1 (HERO DEFAULT): 360° Interactive Showroom -->
+  <section id="viewPano" class="viewport active">
+    <canvas id="canvasPano"></canvas>
+    <div id="hotspotsPano" class="hotspot-layer"></div>
+
+    <div class="vr-badge">
+      <span id="panoRoomName">客厅与餐厅 · 360° 实景环绕</span>
+      <span class="vr-hint">按住画面自由环绕 · 滚轮缩放细节 · 点击门洞标签穿行房间</span>
+    </div>
+
+    <div class="hud-left">
+      <button class="hud-btn" id="btnPanoAuto">🔄 自动环绕浏览</button>
+      <button class="hud-btn" id="btnPanoToWalk">📸 本房高清视角</button>
+    </div>
+
+    <!-- Live Synchronized 2D Floorplan Radar -->
+    <div class="radar-box" id="panoRadarBox">
+      <div class="radar-title">
+        <span>实时方位雷达</span>
+        <span style="font-weight:400;color:#94A3B8;">点击切房间</span>
+      </div>
+      <svg class="radar-svg" id="panoRadarSvg" viewBox="0 0 215 435" xmlns="http://www.w3.org/2000/svg">
+        <rect class="radar-room" data-pano="bathroom" x="29" y="10" width="58" height="96" fill="rgba(148,163,184,0.14)" stroke="#64748B" stroke-width="1.5"/>
+        <text x="58" y="60" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="600">卫浴</text>
+        <rect class="radar-room" data-pano="kitchen" x="92" y="19" width="86" height="87" fill="rgba(148,163,184,0.14)" stroke="#64748B" stroke-width="1.5"/>
+        <text x="135" y="65" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="600">厨房玄关</text>
+        <rect class="radar-room" data-pano="living" x="10" y="112" width="196" height="126" fill="rgba(218,174,122,0.14)" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="108" y="178" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="700">客厅 · 餐厅</text>
+        <rect class="radar-room" data-pano="living" x="136" y="238" width="70" height="44" fill="rgba(148,163,184,0.10)" stroke="#64748B" stroke-width="1"/>
+        <rect class="radar-room" data-pano="master" x="10" y="244" width="120" height="116" fill="rgba(148,163,184,0.14)" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="70" y="305" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-weight="600">主卧</text>
+        <rect class="radar-room" data-pano="second_loft" x="138" y="288" width="68" height="134" fill="rgba(148,163,184,0.14)" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="172" y="356" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="600">次卧书房</text>
+        <rect class="radar-room" data-pano="balcony" x="10" y="366" width="120" height="56" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="70" y="398" text-anchor="middle" fill="#BAE6FD" font-size="10.5" font-weight="600">南向阳台</text>
+
+        <g id="radarConeGroup" transform="translate(99, 172) rotate(180)">
+          <path d="M 0 0 L -24 -46 A 52 52 0 0 1 24 -46 Z" fill="rgba(218, 174, 122, 0.44)" stroke="#DAAE7A" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="5.5" fill="#DAAE7A" stroke="#11151D" stroke-width="2"/>
+        </g>
+
+        <circle class="radar-pin" data-pano="living" cx="99" cy="172" r="5.5" fill="#DAAE7A" stroke="#11151D" stroke-width="1.6"/>
+        <circle class="radar-pin" data-pano="master" cx="83" cy="300" r="4.5" fill="#FFFFFF" stroke="#11151D" stroke-width="1.6"/>
+        <circle class="radar-pin" data-pano="second_loft" cx="170" cy="343" r="4.5" fill="#FFFFFF" stroke="#11151D" stroke-width="1.6"/>
+        <circle class="radar-pin" data-pano="kitchen" cx="129" cy="60" r="4.5" fill="#FFFFFF" stroke="#11151D" stroke-width="1.6"/>
+        <circle class="radar-pin" data-pano="bathroom" cx="54" cy="66" r="4.5" fill="#FFFFFF" stroke="#11151D" stroke-width="1.6"/>
+        <circle class="radar-pin" data-pano="balcony" cx="70" cy="390" r="4.5" fill="#FFFFFF" stroke="#11151D" stroke-width="1.6"/>
+      </svg>
+    </div>
+
+    <div class="bottom-dock" id="dockPano">
+      <button class="dock-chip active" data-pano="living">客厅餐厅</button>
+      <button class="dock-chip" data-pano="master">主卧</button>
+      <button class="dock-chip" data-pano="second_loft">次卧书房</button>
+      <button class="dock-chip" data-pano="kitchen">厨房玄关</button>
+      <button class="dock-chip" data-pano="bathroom">卫生间</button>
+      <button class="dock-chip" data-pano="balcony">南向阳台</button>
+    </div>
+  </section>
+
+  <!-- MODE 2: 27-Viewpoint Guided Walkthrough -->
+  <section id="viewWalkthrough" class="viewport">
+    <div class="wt-backdrop-wrap">
+      <img id="wtBackdrop" class="wt-backdrop-img" alt="" aria-hidden="true" />
+    </div>
+
+    <div class="wt-stage-outer" id="wtStageOuter">
+      <div class="wt-stage" id="wtStage">
+        <img id="wtImgPhoto" class="wt-img" alt="空间实景" draggable="false" />
+        <div class="wt-hotspots" id="wtHotspots"></div>
+      </div>
+    </div>
+
+    <div class="vr-badge" id="wtBadge">
+      <span id="wtViewTitle">客厅全景 · 厨房门口视角</span>
+      <span class="vr-hint" id="wtViewSub">点击画面箭头穿行房间 · 滚轮放大细节 · ←/→ 切换视角</span>
+    </div>
+
+    <div class="hud-left">
+      <button class="hud-btn active" id="btnWtHotspots">🧭 空间穿行箭头</button>
+      <button class="hud-btn" id="btnWtZoomIn">🔍 放大细节 (1.0×)</button>
+      <button class="hud-btn" id="btnWtZoomReset" style="display:none;">↩️ 还原全貌</button>
+      <button class="hud-btn" id="btnWtAutoTour">▶️ 自动全屋导览</button>
+    </div>
+
+    <div class="radar-box" id="wtRadarBox">
+      <div class="radar-title">
+        <span>27 视角户型雷达</span>
+        <span style="font-weight:400;color:#94A3B8;">点击切视角</span>
+      </div>
+      <svg class="radar-svg" id="wtRadarSvg" viewBox="0 0 215 435" xmlns="http://www.w3.org/2000/svg">
+        <rect class="radar-room" data-room="bathroom" x="29" y="10" width="58" height="96" fill="rgba(148,163,184,0.14)" stroke="#64748B" stroke-width="1.5"/>
+        <text x="58" y="60" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="600">卫浴</text>
+        <rect class="radar-room" data-room="kitchen" x="92" y="19" width="86" height="87" fill="rgba(148,163,184,0.14)" stroke="#64748B" stroke-width="1.5"/>
+        <text x="135" y="65" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="600">厨房玄关</text>
+        <rect class="radar-room" data-room="living" x="10" y="112" width="196" height="126" fill="rgba(218,174,122,0.14)" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="108" y="178" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="700">客厅 · 餐厅</text>
+        <rect class="radar-room" data-room="living" x="136" y="238" width="70" height="44" fill="rgba(148,163,184,0.10)" stroke="#64748B" stroke-width="1"/>
+        <rect class="radar-room" data-room="master" x="10" y="244" width="120" height="116" fill="rgba(148,163,184,0.14)" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="70" y="305" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-weight="600">主卧</text>
+        <rect class="radar-room" data-room="second" x="138" y="288" width="68" height="134" fill="rgba(148,163,184,0.14)" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="172" y="356" text-anchor="middle" fill="#CBD5E1" font-size="10.5" font-weight="600">次卧书房</text>
+        <rect class="radar-room" data-room="balcony" x="10" y="366" width="120" height="56" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="70" y="398" text-anchor="middle" fill="#BAE6FD" font-size="10.5" font-weight="600">南向阳台</text>
+
+        <g id="wtRadarCone" transform="translate(116.6, 116.7) rotate(202.6)">
+          <path d="M 0 0 L -22 -42 A 48 48 0 0 1 22 -42 Z" fill="rgba(218, 174, 122, 0.44)" stroke="#DAAE7A" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="5.5" fill="#DAAE7A" stroke="#11151D" stroke-width="2"/>
+        </g>
+
+        <g id="wtRadarPins"></g>
+      </svg>
+    </div>
+
+    <div class="wt-bottom-stack">
+      <div class="wt-filmstrip-bar">
+        <button class="wt-step-btn" id="btnWtPrev" title="上一视角 (←)">‹</button>
+        <div class="wt-filmstrip" id="wtFilmstrip"></div>
+        <button class="wt-step-btn" id="btnWtNext" title="下一视角 (→)">›</button>
+      </div>
+      <div class="bottom-dock wt-room-dock" id="dockWtRooms">
+        <button class="dock-chip active" data-wt-room="living">客厅餐厅 (6)</button>
+        <button class="dock-chip" data-wt-room="master">主卧 (4)</button>
+        <button class="dock-chip" data-wt-room="second">次卧书房 (5)</button>
+        <button class="dock-chip" data-wt-room="kitchen">厨房玄关 (6)</button>
+        <button class="dock-chip" data-wt-room="bathroom">卫生间 (3)</button>
+        <button class="dock-chip" data-wt-room="balcony">南向阳台 (3)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE 3: Interactive 3D Dollhouse -->
+  <section id="view3d" class="viewport">
+    <canvas id="canvas3d"></canvas>
+    <div id="hotspots3d" class="hotspot-layer"></div>
+
+    <div class="hud-left">
+      <button class="hud-btn active" id="btnCutaway">✂️ 剖面俯瞰视角</button>
+      <button class="hud-btn active" id="btnHotspots">📍 空间亮点标注</button>
+      <button class="hud-btn" id="btnAutoRotate">🔄 自动旋转沙盘</button>
+      <button class="hud-btn" id="btnReset3d">🎯 重置默认视角</button>
+    </div>
+
+    <div class="hotspot-card" id="hotspotCard">
+      <div class="hc-head">
+        <span class="hc-tag" id="hcTag">空间定制亮点</span>
+        <button class="hc-close" id="hcClose">×</button>
+      </div>
+      <div class="hc-title" id="hcTitle"></div>
+      <div class="hc-desc" id="hcDesc"></div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button class="hc-cta" id="hcJumpPano">🌐 进入该空间 360° 实景环绕 →</button>
+        <button class="btn-pill" id="hcJumpWalk" style="width:100%;justify-content:center;">📸 查看该空间多视角实景</button>
+      </div>
+    </div>
+
+    <div class="bottom-dock" id="dock3d">
+      <button class="dock-chip active" data-cam="birdseye">全屋鸟瞰</button>
+      <button class="dock-chip" data-cam="topdown">正交俯视</button>
+      <button class="dock-chip" data-cam="living">客厅餐厅</button>
+      <button class="dock-chip" data-cam="master">主卧</button>
+      <button class="dock-chip" data-cam="second">次卧书房</button>
+      <button class="dock-chip" data-cam="kitchen">厨房玄关</button>
+      <button class="dock-chip" data-cam="bathroom">卫生间</button>
+      <button class="dock-chip" data-cam="balcony">南向阳台</button>
+    </div>
+  </section>
+
+  <!-- MODE 4: Pure Photorealistic Gallery (27 Selected Interior Views) -->
+  <section id="viewGallery" class="viewport">
+    <div class="gallery-wrap">
+      <div class="gallery-toolbar">
+        <div class="filter-bar" id="roomFilters">
+          <button class="btn-pill active" data-room="all">全部空间 (27)</button>
+          <button class="btn-pill" data-room="living">客厅餐厅</button>
+          <button class="btn-pill" data-room="master">主卧</button>
+          <button class="btn-pill" data-room="second">次卧书房</button>
+          <button class="btn-pill" data-room="kitchen">厨房玄关</button>
+          <button class="btn-pill" data-room="bathroom">卫生间</button>
+          <button class="btn-pill" data-room="balcony">南向阳台</button>
+        </div>
+        <div class="gallery-hint">点击任意实景图查看大图 · 支持键盘左右键切换</div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Clean Fullscreen Photo Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-top">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-sub" id="lbSub"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn-pill" id="lbClose">✕ 关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <img class="lb-img" id="lbImgMain" alt="空间高清实景" />
+    </div>
+    <div class="lb-nav">
+      <button class="btn-pill" id="lbPrev">← 上一张</button>
+      <span id="lbCounter" style="font-size:13px;color:#A3AEBF;">1 / 27</span>
+      <button class="btn-pill" id="lbNext">下一张 →</button>
+    </div>
+  </div>
+
+  <!-- Right Slide-Over Drawer: Interactive Checklist & Space Reference -->
+  <aside class="drawer" id="specsDrawer">
+    <div class="drawer-head">
+      <strong style="font-size:15.5px;">入住准备清单与尺寸参考</strong>
+      <button class="btn-pill" id="btnCloseSpecs">✕</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" data-dtab="checklist">✅ 准备与采购清单</button>
+      <button class="drawer-tab" data-dtab="specs">📐 空间尺寸与须知</button>
+    </div>
+
+    <!-- TAB 1: Interactive Preparation & Shopping Checklist -->
+    <div class="drawer-body drawer-pane active" id="paneChecklist">
+      <!-- Live Summary & Auto-Calculated Totals -->
+      <div class="cl-summary">
+        <div class="cl-prog-head">
+          <span id="clProgressText">已准备 0 / 26 项</span>
+          <span id="clProgressPct" class="cl-prog-pct">0%</span>
+        </div>
+        <div class="cl-prog-track"><div class="cl-prog-bar" id="clProgressBar"></div></div>
+        <div class="cl-totals-grid">
+          <div class="cl-total-box primary">
+            <div class="cl-total-lbl">清单总计</div>
+            <div class="cl-total-val" id="clTotalAll">¥0</div>
+          </div>
+          <div class="cl-total-box">
+            <div class="cl-total-lbl">已购小计</div>
+            <div class="cl-total-val done" id="clTotalChecked">¥0</div>
+          </div>
+          <div class="cl-total-box">
+            <div class="cl-total-lbl">待购预计</div>
+            <div class="cl-total-val" id="clTotalRemain">¥0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Custom Item Panel -->
+      <form class="cl-add-box" id="clAddForm">
+        <div class="cl-add-title">＋ 添加自定义物件</div>
+        <div class="cl-add-row">
+          <select id="clNewRoom" class="cl-input cl-select">
+            <option value="客厅餐厅">客厅餐厅</option>
+            <option value="主卧">主卧</option>
+            <option value="次卧书房">次卧书房</option>
+            <option value="厨房玄关">厨房玄关</option>
+            <option value="卫生间">卫生间</option>
+            <option value="南向阳台">南向阳台</option>
+            <option value="其他与安装">其他与安装</option>
+          </select>
+          <input id="clNewName" class="cl-input" type="text" placeholder="物件名称（如：智能门锁）" required />
+        </div>
+        <div class="cl-add-row">
+          <input id="clNewSpec" class="cl-input" type="text" placeholder="尺寸/备注（选填）" />
+          <div class="cl-price-wrap add-price">
+            <span class="cl-yen">¥</span>
+            <input id="clNewPrice" class="cl-input cl-price-input" type="number" min="0" step="any" inputmode="decimal" placeholder="价格（选填）" />
+          </div>
+          <button type="submit" class="cl-add-btn">添加</button>
+        </div>
+      </form>
+
+      <!-- Filter & Actions Toolbar -->
+      <div class="cl-toolbar">
+        <div class="cl-filters" id="clFilters">
+          <button type="button" class="cl-filter-btn active" data-filter="all">全部</button>
+          <button type="button" class="cl-filter-btn" data-filter="todo">未准备</button>
+          <button type="button" class="cl-filter-btn" data-filter="done">已准备</button>
+        </div>
+        <div class="cl-tools">
+          <button type="button" class="cl-tool-btn" id="btnClCopy">📋 复制清单</button>
+          <button type="button" class="cl-tool-btn danger" id="btnClReset">↺ 重置</button>
+        </div>
+      </div>
+
+      <!-- Checklist Groups Container -->
+      <div class="cl-list" id="clList"></div>
+      <div class="cl-footnote">所有勾选状态、价格与新增物件将自动保存于当前浏览器。</div>
+    </div>
+
+    <!-- TAB 2: Shenzhen Living Guidelines & Exact Room Dimensions (No Prices) -->
+    <div class="drawer-body drawer-pane" id="paneSpecs">
+      <div class="spec-section">
+        <div class="spec-h">一、深圳公租房入住与防潮要点</div>
+        <div class="spec-item">
+          <strong>13L 平衡式燃气热水器（安全必备）</strong>
+          <span>机身建议控制在 550×350×158mm 以内，采用同轴烟管直排外墙预留孔；安装于厨房右墙 154cm 以上，避开实测 149.2cm 双插座。</span>
+        </div>
+        <div class="spec-item">
+          <strong>卫生间窗式直排换气扇 + 全铝防水柜</strong>
+          <span>北侧高窗（离地 182–222cm）安装窗式直排换气扇，马桶上方吊柜底止于 174cm 以下；湿区柜体建议全铝蜂窝板，轻松应对回南天。</span>
+        </div>
+        <div class="spec-item">
+          <strong>防潮通风 + 退租无损复原</strong>
+          <span>保留原装 600×600 亮面米黄地砖；客厅使用可折叠 XPE 宝宝爬行垫替代毛绒地毯；主卧选用 15cm 高脚排骨架床通风防潮；次卧上铺搭配 8cm 3D 透气薄垫。</span>
+        </div>
+      </div>
+
+      <div class="spec-section">
+        <div class="spec-h">二、六大空间核心尺寸参考（mm）</div>
+        <div class="spec-item"><strong>客厅与餐厅</strong><span>350mm 超薄电视柜 + 木格栅背景墙 + 450mm 铝框茶玻灯带展示柜；冰箱旁 640×360mm 水吧餐边柜；1180×700mm 橡木餐桌；过道 290mm 绘本柜。</span></div>
+        <div class="spec-item"><strong>主卧（2500 × 2420）</strong><span>1540×2020 离地 150mm 齐边高脚床 + 3只带轮防潮箱；东墙严格控深 ≤400mm 推拉衣柜（配 300mm 侧边发光展示格），保留 540mm 宽走道。</span></div>
+        <div class="spec-item"><strong>次卧 Loft 书房（1420 × 2800）</strong><span>高架床外廓 ≤1380×1980×1980mm（床底净空 1450–1500mm，上铺坐高 981mm）；南窗 4 步抽屉梯柜避让东南 160×240mm 结构柱；床下 1780×480mm 书桌 + 250mm 西墙薄柜。</span></div>
+        <div class="spec-item"><strong>厨房与入户玄关（1500 × 1800 × 2261）</strong><span>左 720mm 地柜内嵌 595×600mm 8–10 套热风洗碗机 + 120mm 304 调料拉篮；对面凹槽 880×340×2260mm 通顶鞋柜与发光家电塔，入户门左侧完全留空。</span></div>
+        <div class="spec-item"><strong>Z 型双管井卫生间（1200 × 2000，约 1.84㎡）</strong><span>东南 563×450 凹槽配 550×430 悬空全铝浴室柜（离地 340mm 避开 220mm 红总阀）；西淋浴区配软挡水条与可全收折防霉浴帘；西北 800×850 槽配 640mm 无水箱智能马桶。</span></div>
+        <div class="spec-item"><strong>南向阳台（2390 × 1180）</strong><span>东端放置 850mm 高 10kg 洗烘一体机（低于 1050mm 次卧小窗）；西端双叠空调外机下方放 ≤900mm 全铝防水百叶矮柜，顶部预留 150mm 散热空间。</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Loading Overlay (only shown when switching to 3D Dollhouse while model loads) -->
+  <div class="loader-overlay hidden" id="loader" style="display:none;">
+    <div class="spinner"></div>
+    <div id="loaderText" style="font-size:13.5px;color:#CBD5E1;">正在加载立体户型沙盘...</div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="vendor/GLTFLoader.js"></script>
+  <script id="inlineBundleScript"></script>
+  <script src="app.js"></script>
+</body>
+</html>
